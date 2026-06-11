@@ -108,6 +108,9 @@ router.get("/:slug/menu", async (req, res) => {
         logoUrl: restaurant.logoUrl,
         coverImageUrl: restaurant.coverImageUrl,
         primaryColor: restaurant.primaryColor,
+        rating: restaurant.rating,
+        ratingCount: restaurant.ratingCount,
+        averagePrepTime: restaurant.averagePrepTime,
       },
       menu: filteredMenu,
     });

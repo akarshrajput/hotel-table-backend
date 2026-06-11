@@ -30,6 +30,18 @@ const restaurantSchema = new mongoose.Schema(
       type: String,
       default: "#10b981",
     },
+    rating: {
+      type: Number,
+      default: 4.2,
+    },
+    ratingCount: {
+      type: Number,
+      default: 100,
+    },
+    averagePrepTime: {
+      type: String,
+      default: "15-20",
+    },
     ownerId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Owner",

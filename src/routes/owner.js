@@ -42,12 +42,15 @@ router.put("/restaurant", upload.fields([
   { name: 'coverImage', maxCount: 1 }
 ]), async (req, res) => {
   try {
-    const { name, description, primaryColor } = req.body;
+    const { name, description, primaryColor, rating, ratingCount, averagePrepTime } = req.body;
     const updates = {};
     
     if (name) updates.name = name;
     if (description !== undefined) updates.description = description;
     if (primaryColor) updates.primaryColor = primaryColor;
+    if (rating !== undefined) updates.rating = Number(rating);
+    if (ratingCount !== undefined) updates.ratingCount = Number(ratingCount);
+    if (averagePrepTime !== undefined) updates.averagePrepTime = averagePrepTime;
 
     if (req.files) {
       if (req.files.logo && req.files.logo[0]) {
